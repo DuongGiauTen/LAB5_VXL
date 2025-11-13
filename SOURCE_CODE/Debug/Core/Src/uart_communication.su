@@ -1,1 +1,1 @@
-uart_communication.c:27:6:uart_communication_fsm	8	static
+uart_communication.c:21:6:uart_communication_fsm	64	static

@@ -1,6 +1,6 @@
-timer.c:11:6:setTimer1	16	static
-timer.c:16:6:timer1Run	4	static
-timer.c:24:6:setTimer2	16	static
-timer.c:29:6:timer2Run	4	static
-timer.c:39:6:setTimer0	16	static
-timer.c:44:6:timer_run	4	static
+timer.c:17:6:setTimer1	16	static
+timer.c:22:6:timer1Run	4	static
+timer.c:30:6:setTimer2	16	static
+timer.c:35:6:timer2Run	4	static
+timer.c:45:6:setTimer0	16	static
+timer.c:50:6:timer_run	4	static

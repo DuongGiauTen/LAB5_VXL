@@ -27,7 +27,7 @@ Core/Src/uart_communication.o: ../Core/Src/uart_communication.c \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h \
- ../Core/Inc/command_parser.h
+ ../Core/Inc/command_parser.h ../Core/Inc/timer.h
 
 ../Core/Inc/uart_communication.h:
 
@@ -88,3 +88,5 @@ Core/Src/uart_communication.o: ../Core/Src/uart_communication.c \
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:
 
 ../Core/Inc/command_parser.h:
+
+../Core/Inc/timer.h:

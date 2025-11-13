@@ -332,7 +332,13 @@ static void MX_GPIO_Init(void)
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
   if (huart->Instance == USART2) {
-    // Không gửi lại nữa, chỉ lưu vào buffer
+
+    // --- BẮT ĐẦU CHỈNH SỬA (Yêu cầu 1: Echo) ---
+
+    HAL_UART_Transmit(&huart2, &temp, 1, 50);
+    // --- KẾT THÚC CHỈNH SỬA ---
+
+    // Lưu vào buffer
     buffer[index_buffer++] = temp;
 
     // Chống tràn buffer
@@ -340,17 +346,18 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
         index_buffer = 0;
     }
 
-    buffer_flag = 1; // Đặt cờ báo cho vòng lặp while(1) biết [cite: 336]
+    buffer_flag = 1; // Đặt cờ báo cho vòng lặp while(1) biết
 
-    HAL_UART_Receive_IT(&huart2, &temp, 1); // Kích hoạt lại ngắt [cite: 337]
+    HAL_UART_Receive_IT(&huart2, &temp, 1); // Kích hoạt lại ngắt
   }
 }
 
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
-
-	timer1Run();
-	timer2Run();
+	if (htim->Instance == TIM2) {
+		timer_run();  // Chạy software timer 0 (cho timeout 3s)
+		timer1Run(); // Chạy software timer 1 (cho LED 500ms)
+	}
 }
 
 

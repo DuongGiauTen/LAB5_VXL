@@ -6,7 +6,13 @@
  */
 #include "timer.h"
 
+int count = 0;
+int flag = 0;
+int count2 = 0;
+int flag2 = 0;
 
+int timer0_counter = 0;
+int timer0_flag = 0;
 
 void setTimer1(int duration){
 	count = duration/ TICK;
